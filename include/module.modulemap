@@ -1,0 +1,5 @@
+module KawaiiPhysics {
+  header "KawaiiPhysics/HostRig.h"
+  requires cplusplus
+  export *
+}
