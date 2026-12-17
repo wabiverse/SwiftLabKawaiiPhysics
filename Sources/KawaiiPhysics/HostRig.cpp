@@ -158,6 +158,23 @@ int HostRig::addChain(const std::string &root,
     return static_cast<int>(state->chains.size()) - 1;
 }
 
+void HostRig::addRoot(int chain, const std::string &root)
+{
+    if (chain < 0 || chain >= static_cast<int>(state->chains.size())) return;
+    RootBoneSetting setting;
+    setting.rootBone.name = root;
+    state->chains[chain]->additionalRootBones.push_back(setting);
+}
+
+void HostRig::addConstraint(int chain, const std::string &first, const std::string &second)
+{
+    if (chain < 0 || chain >= static_cast<int>(state->chains.size())) return;
+    ModifyBoneConstraint constraint;
+    constraint.bone1.name = first;
+    constraint.bone2.name = second;
+    state->chains[chain]->boneConstraints.push_back(constraint);
+}
+
 void HostRig::addSphere(int chain, const std::string &bone, double x, double y, double z, double radius)
 {
     if (chain < 0 || chain >= static_cast<int>(state->chains.size())) return;

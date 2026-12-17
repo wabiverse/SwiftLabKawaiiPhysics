@@ -40,6 +40,12 @@ public:
                  double worldDampingLocation,
                  double worldDampingRotation);
 
+    /// swings another bone and its children in the same chain, the way a cape or a skirt is many strands moving as one
+    void addRoot(int chain, const std::string &root);
+
+    /// holds two bones of a chain at the length they stand apart at rest, so strands side by side stay joined
+    void addConstraint(int chain, const std::string &first, const std::string &second);
+
     /// keeps a chain's bones outside a sphere riding a bone, offset in that bone's space
     void addSphere(int chain, const std::string &bone, double x, double y, double z, double radius);
 

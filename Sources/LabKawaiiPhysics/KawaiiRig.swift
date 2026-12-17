@@ -121,6 +121,21 @@ public final class KawaiiRig
     return Int(chain)
   }
 
+  /// swings another bone and its children in a chain, as one of the strands of a cape or a skirt
+  public func addRoot(chain: Int,
+                      root: String)
+  {
+    rig.addRoot(Int32(chain), std.string(root))
+  }
+
+  /// holds two bones of a chain the length apart they stand at rest, so strands side by side stay joined
+  public func addConstraint(chain: Int,
+                            _ first: String,
+                            _ second: String)
+  {
+    rig.addConstraint(Int32(chain), std.string(first), std.string(second))
+  }
+
   /// keeps a chain's bones outside a sphere riding a bone
   public func addSphere(chain: Int,
                         bone: String,
